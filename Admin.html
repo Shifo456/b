@@ -1,0 +1,194 @@
+<html>
+<head>
+<title>Admin Dashboard</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+body {
+    background: silver;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding-top: 30px;
+}
+.dashboard-container {
+    background: #5c5fc8;
+    width: 900px;
+    padding: 25px;
+    border-radius: 16px;
+    color: #ffffff;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+.dashboard-container h1 {
+    text-align: center;
+    margin-bottom: 25px;
+}
+.stats {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 25px;
+}
+.stat-box {
+    background: rgba(255,255,255,0.15);
+    padding: 20px;
+    border-radius: 12px;
+    width: 30%;
+    text-align: center;
+}
+.stat-box p {
+    font-size: 20px;
+    font-weight: bold;
+}
+.actions {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+.actions button,
+.footer-buttons button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 12px;
+    background: #ffffff;
+    color: #5c5fc8;
+    font-weight: bold;
+    cursor: pointer;
+}
+.actions button:hover,
+.footer-buttons button:hover {
+    background: #e0e0e0;
+}
+.data-table {
+    background: rgba(255,255,255,0.15);
+    border-radius: 12px;
+    padding: 15px;
+    min-height: 150px;
+}
+.data-table table {
+    width: 100%;
+    border-collapse: collapse;
+    color: #ffffff;
+}
+.data-table th,
+.data-table td {
+    padding: 10px;
+    border-bottom: 1px solid rgba(255,255,255,0.3);
+}
+.footer-buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+}
+</style>
+<script>
+const orders = [
+    {id: 1, customer: "Abdulrahman", item: "Cheese Pizza", total: 115},
+    {id: 2, customer: "Sara", item: "Cola", total: 15}
+];
+const users = [
+    {id: 1, name: "Abdulrahman", email: "abdul@example.com"},
+    {id: 2, name: "Sara", email: "sara@example.com"}
+];
+window.onload = function () {
+    let orders = JSON.parse(localStorage.getItem("orders")) || [];
+    let users = JSON.parse(localStorage.getItem("users")) || [];
+
+    document.getElementById("totalOrders").innerText = orders.length;
+    document.getElementById("totalUsers").innerText = users.length;
+
+    let revenue = orders.reduce((sum, o) => sum + Number(o.total), 0);
+    document.getElementById("totalRevenue").innerText = "$" + revenue;
+};
+function viewOrders() {
+    let orders = JSON.parse(localStorage.getItem("orders")) || [];
+    if (orders.length === 0) {
+        document.getElementById("dataTable").innerHTML = "<p>No orders yet</p>";
+        return;
+    }
+    let html = `<table>
+        <tr>
+            <th>ID</th>
+            <th>Customer</th>
+            <th>Quantity</th>
+            <th>Total</th>
+        </tr>`;
+    orders.forEach(o => {
+        html += `<tr>
+            <td>${o.id}</td>
+            <td>${o.customer}</td>
+            <td>${o.quantity}</td>
+            <td>$${o.total}</td>
+        </tr>`;
+    });
+    html += `</table>`;
+    document.getElementById("dataTable").innerHTML = html;
+}
+function viewUsers() {
+    let users = JSON.parse(localStorage.getItem("users")) || [];
+
+    if (users.length === 0) {
+        document.getElementById("dataTable").innerHTML = "<p>No users found</p>";
+        return;
+    }
+    let html = `<table>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+        </tr>`;
+    users.forEach(u => {
+        html += `<tr>
+            <td>${u.id}</td>
+            <td>${u.name}</td>
+            <td>${u.email}</td>
+        </tr>`;
+    });
+    html += `</table>`;
+    document.getElementById("dataTable").innerHTML = html;
+}
+function manageMenu() {
+    document.getElementById("dataTable").innerHTML =
+        "<p>Menu management section coming soon...</p>";
+}
+function submitAdmin() {
+    alert("Admin action submitted successfully");
+}
+</script>
+</head>
+<body>
+<div class="dashboard-container">
+    <h1>Admin Dashboard</h1>
+    <div class="stats">
+        <div class="stat-box">
+            <h3>Total Orders</h3>
+            <p id="totalOrders">0</p>
+        </div>
+        <div class="stat-box">
+            <h3>Total Revenue</h3>
+            <p id="totalRevenue">$0</p>
+        </div>
+        <div class="stat-box">
+            <h3>Total Users</h3>
+            <p id="totalUsers">0</p>
+        </div>
+    </div>
+    <div class="actions">
+        <button onclick="viewOrders()">View Orders</button>
+        <button onclick="manageMenu()">Manage Menu</button>
+        <button onclick="viewUsers()">View Users</button>
+    </div>
+    <div class="data-table" id="dataTable">
+        <p>Select an action to view data</p>
+    </div>
+    <div class="footer-buttons">
+        <a href="Checkout Page.html"><button>Back</button></a>
+        <button onclick="submitAdmin()">Submit</button>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<html>
+<head>
+    <title>Chef Rat</title>
+ 
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            text-align: center;
+            margin: 0;
+        }
+ 
+        .menu {
+            background-color: #333;
+            padding: 15px;
+        }
+ 
+        .menu a {
+            color: white;
+            text-decoration: none;
+            margin: 15px;
+            font-size: 18px;
+        }
+ 
+        .menu a:hover {
+            color: yellow;
+        }
+ 
+        .title {
+            margin-top: 30px;
+            color: #333;
+            animation: move 2s infinite alternate;
+        }
+ 
+        @keyframes move {
+            from { transform: translateX(0); }
+            to { transform: translateX(20px); }
+        }
+ 
+        .description {
+            font-size: 18px;
+            color: #555;
+        }
+ 
+        img {
+            width: 300px;
+            margin: 20px;
+        }
+ 
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+ 
+        .back {
+            display: inline-block;
+            margin-top: 20px;
+            text-decoration: none;
+            color: blue;
+        }
+    </style>
+        <script>
+            function DateTime(){
+                today = new Date();
+                alert(today);
+            }
+        function showMessage() {
+            alert("Welcome to Chef Rat!");
+        }
+    </script>
+</head>
+ 
+<body>
+    <a name="top"></a>
+    <nav class="menu">
+        <a href="Menu Page.html">Menu</a>
+        <a href="Cart Page.html">Cart</a>
+        <a href="Checkout Page.html">Checkout</a>
+        <a href="Admin.html">Admin</a>
+    </nav>
+ 
+    <h1 class="title">Welcome to Chef Rat</h1>
+ 
+    <p class="description">
+        This website is created to help people to eat in home.
+    </p>
+ 
+    <img src="C:\Users\Abdelrahman\Desktop\h\z.jpg" alt="Website Image"><br>
+     <button type="button" value="DateTime" onclick="DateTime()">DateTime</button>
+     <button onclick="showMessage()">Click Me</button>
+ 
+    <br><br>
+    <a href="#top" class="back">Back to Top</a>
+ 
+</body>
+</html>
+ 

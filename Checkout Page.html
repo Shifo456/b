@@ -1,0 +1,112 @@
+<html>
+<head>
+<title>Checkout Page</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+body {
+    background: silver;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+.checkout {
+    background: #5c5fc8;
+    width: 400px;
+    padding: 20px;
+    border-radius: 16px;
+    color: #ffffff;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+.checkout h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+.checkout h3 {
+    margin-top: 15px;
+    margin-bottom: 10px;
+    font-size: 18px;
+}
+.checkout input[type="text"],
+.checkout input[type="tel"],
+.checkout input[type="email"] {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+    font-size: 14px;
+}
+.checkout label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+.checkout input[type="radio"] {
+    margin-right: 8px;
+}
+.checkout button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 12px;
+    background: #ffffff;
+    color: #5c5fc8;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 15px;
+}
+.checkout button:hover {
+    background: #e0e0e0;
+}
+.back-btn {
+    background: transparent;
+    border: 2px solid #ffffff;
+    color: #ffffff;
+}
+</style>
+<script>
+    function updateTotal() {
+    let qty = parseInt(document.getElementById("g").value);
+    let total = qty === 0 ? 0 : qty * 100 + 15;
+    document.getElementById("a").value = total;
+    localStorage.setItem("cartQty", qty);
+    localStorage.setItem("cartTotal", total);
+}
+function confirmOrder() {
+    alert("Your request has been successfully submitted");
+    window.location.href = "Admin.html";
+}
+function goBack() {
+    window.location.href = "Cart Page.html";
+}
+</script>
+</head>
+<body>
+<section class="checkout">
+    <h2>Checkout Page</h2>
+    <form id="checkoutForm">
+        <h3>Customer Data</h3>
+        <input type="text" placeholder="Full Name" required>
+        <input type="tel" placeholder="Phone Number" required>
+        <input type="email" placeholder="E-mail" required>
+        <h3>Address</h3>
+        <input type="text" placeholder="City" required>
+        <input type="text" placeholder="Street Name" required>
+        <input type="text" placeholder="Building Number / Street" required>
+        <h3>Payment Method</h3>
+        <label><input type="radio" name="pay" checked> Cash on Delivery</label>
+        <label><input type="radio" name="pay"> Bank Card</label>
+        <button type="button" onclick="confirmOrder()">Confirmed</button>
+        <button type="button" class="back-btn" onclick="goBack()">Back</button>
+    </form>
+</section>
+</body>
+</html>

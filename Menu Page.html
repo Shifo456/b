@@ -1,0 +1,115 @@
+<html>
+<head>
+    <title>Menu Page</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #5c5fc8;
+        }
+        h1 {
+            text-align: center;
+            color: white;
+        }
+        .menu {
+            width: 80%;
+            margin: auto;
+        }
+        .item {
+            background-color: rgb(241, 243, 248);
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #1f4970;
+        }
+        .item img {
+            width: 150px;
+            height: 100px;
+            display: block;
+            margin-bottom: 5px;
+        }
+        button {
+            padding: 5px 10px;
+            cursor: pointer;
+        }
+        select {
+            margin: 15px;
+            padding: 5px;
+        }
+    </style>
+    <script>
+function filterMenu(type) {
+    var items = document.getElementsByClassName("item");
+
+    for (var i = 0; i < items.length; i++) {
+        if (type === "all" || items[i].classList.contains(type)) {
+            items[i].style.display = "block";
+        } else {
+            items[i].style.display = "none";
+        }
+    }
+}
+function addToCart() {
+    alert("Item added to cart");
+}
+</script>
+</head>
+<body>
+<h1>Menu</h1>
+<select onchange="filterMenu(this.value)">
+    <option value="all">All</option>
+    <option value="pizza">Pizza</option>
+    <option value="pasta">Pasta</option>
+    <option value="drink">Drinks</option>
+    <option value="chicken">Chicken</option>
+    <option value="fish">Fish</option>
+</select>
+<div class="menu">
+    <div class="item pizza">
+        <h3>Cheese Pizza</h3>
+        <img src="C:\Users\Abdelrahman\Desktop\h\a.jpg">
+        <p>Price: 100$</p>
+        <a href="Cart Page.html"><button onclick="addToCart()">Add to cart</button></a>
+    </div>
+
+    <div class="item pizza">
+        <h3>Pepperoni Pizza</h3>
+        <img src="C:\Users\Abdelrahman\Desktop\h\r.jpg">
+        <p>Price: 100$</p>
+        <a href="Cart Page.html"><button onclick="addToCart()">Add to cart</button></a>
+    </div>
+    <div class="item pasta">
+        <h3>Pasta Alfredo</h3>
+        <img src="C:\Users\Abdelrahman\Desktop\h\g.jpg">
+        <p>Price: 100$</p>
+        <a href="Cart Page.html"><button onclick="addToCart()">Add to cart</button></a>
+    </div>
+    <div class="item drink">
+        <h3>Cola</h3>
+        <img src="C:\Users\Abdelrahman\Desktop\h\y.jpg">
+        <p>Price: 100$</p>
+        <a href="Cart Page.html"><button onclick="addToCart()">Add to cart</button></a>
+    </div>
+    <div class="item chicken">
+        <h3>Chicken Shawarma</h3>
+        <img src="C:\Users\Abdelrahman\Desktop\h\w.jpg">
+        <p>Price: 100$</p>
+        <a href="Cart Page.html"><button onclick="addToCart()">Add to cart</button></a>
+    </div>
+    <div class="item chicken">
+        <h3>Beef Shawarma</h3>
+        <img src="C:\Users\Abdelrahman\Desktop\h\k.jpg">
+        <p>Price: 100$</p>
+        <a href="Cart Page.html"><button onclick="addToCart()">Add to cart</button></a>
+    </div>
+    <div class="item fish">
+        <h3>Shrimp</h3>
+        <img src="C:\Users\Abdelrahman\Desktop\h\download.jpg">
+        <p>Price: 100$</p>
+        <a href="Cart Page.html"><button onclick="addToCart()">Add to cart</button></a>
+    </div>
+<a href="Home Page.html">
+    <button style="margin-bottom:20px;">Back</button>
+</a>
+    <br>
+</div>
+</body>
+</html>
